@@ -1,14 +1,13 @@
-// Página do dono: login por senha e edição dos dias alugados
+// Página do dono: edição dos dias alugados
 const $ = (id) => document.getElementById(id);
 const br = (d) => d.split('-').reverse().join('/');
-let senha = '';
 
-// Envia a lista para o servidor (que confere a senha)
+// Envia a lista para o servidor
 async function enviar(corpo) {
   const r = await fetch('/api/agenda', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ senha, ...corpo }),
+    body: JSON.stringify(corpo),
   });
   return r.ok;
 }
@@ -34,17 +33,12 @@ async function salvar(alterar) {
   listar();
 }
 
-// Login: confere a senha e carrega as datas já salvas
-$('login').onsubmit = async (e) => {
-  e.preventDefault();
-  senha = $('senha').value;
-  if (!(await enviar({}))) { $('erro').textContent = 'Senha incorreta.'; return; }
+// Ao abrir a página, carrega as datas já salvas
+(async () => {
   const salvo = await (await fetch('/api/agenda')).json();
   if (Array.isArray(salvo)) { ALUGADOS.length = 0; ALUGADOS.push(...salvo); }
-  $('login').hidden = true;
-  $('dono').hidden = false;
   listar();
-};
+})();
 
 $('marcar').onclick = () => {
   const chegada = $('di').value;
