@@ -1,0 +1,5 @@
+PROJETO DO PAINEL (aluguel-de-casa-de-praia-betel)
+
+1. Substitua os arquivos do repositorio por estes e faca Redeploy.
+2. O Upstash Redis (Storage) precisa estar conectado a ESTE projeto.
+3. A area do dono abre direto no endereco do projeto.
